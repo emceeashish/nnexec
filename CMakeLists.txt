@@ -6,7 +6,20 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+add_library(nnexec_core STATIC
+    src/tensor.cpp
+)
+
+target_include_directories(nnexec_core PUBLIC src)
+
+if(MSVC)
+    target_compile_options(nnexec_core PRIVATE /W4)
+else()
+    target_compile_options(nnexec_core PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
 add_executable(nnexec src/main.cpp)
+target_link_libraries(nnexec PRIVATE nnexec_core)
 
 enable_testing()
 
@@ -26,9 +39,10 @@ FetchContent_MakeAvailable(googletest)
 
 add_executable(nnexec_tests
     tests/unit/test_environment.cpp
+    tests/unit/test_tensor.cpp
 )
 
-target_link_libraries(nnexec_tests PRIVATE GTest::gtest_main)
+target_link_libraries(nnexec_tests PRIVATE nnexec_core GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(nnexec_tests)
