@@ -1,0 +1,26 @@
+# Build files
+build/
+out/
+CMakeCache.txt
+CMakeFiles/
+Testing/
+
+# IDE files
+.vs/
+.vscode/
+
+# Compiled files
+*.exe
+*.obj
+*.o
+*.lib
+*.a
+*.dll
+*.so
+
+# Debug files
+*.pdb
+*.ilk
+
+# Python cache
+__pycache__/
