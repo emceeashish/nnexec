@@ -30,7 +30,6 @@ FetchContent_Declare(
 )
 
 FetchContent_MakeAvailable(nlohmann_json)
-
 target_link_libraries(nnexec_core PRIVATE nlohmann_json::nlohmann_json)
 
 add_executable(nnexec src/main.cpp)
@@ -63,3 +62,11 @@ target_link_libraries(nnexec_tests PRIVATE nnexec_core GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(nnexec_tests)
+
+add_test(
+    NAME ValidateCLI
+    COMMAND "${CMAKE_COMMAND}"
+            "-DNNEXEC=$<TARGET_FILE:nnexec>"
+            "-DTEST_DIR=${CMAKE_CURRENT_BINARY_DIR}/validate_cli_test"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/validate_cli.cmake"
+)
