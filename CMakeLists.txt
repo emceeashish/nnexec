@@ -13,6 +13,9 @@ add_library(nnexec_core STATIC
     src/graph.cpp
     src/shape.cpp
     src/elementwise.cpp
+    src/matmul.cpp
+    src/softmax.cpp
+    src/conv.cpp
 )
 
 target_include_directories(nnexec_core PUBLIC src)
@@ -58,6 +61,9 @@ add_executable(nnexec_tests
     tests/unit/test_graph.cpp
     tests/unit/test_shape.cpp
     tests/unit/test_elementwise.cpp
+    tests/unit/test_matmul.cpp
+    tests/unit/test_softmax.cpp
+    tests/unit/test_conv.cpp
 )
 
 target_link_libraries(nnexec_tests PRIVATE nnexec_core GTest::gtest_main)
