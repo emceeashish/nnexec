@@ -1,0 +1,20 @@
+{
+  "format_version": 1,
+  "name": "branch_broadcast",
+  "inputs": [
+    {"name": "x", "dtype": "float32", "shape": [2, 3]}
+  ],
+  "outputs": [
+    {"name": "shifted"},
+    {"name": "y"}
+  ],
+  "initializers": [
+    {"name": "bias", "dtype": "float32", "shape": [3], "data_file": "bias.bin"},
+    {"name": "factor", "dtype": "float32", "shape": [1], "data_file": "factor.bin"}
+  ],
+  "nodes": [
+    {"name": "combine", "op": "Sub", "inputs": ["shifted", "scaled"], "outputs": ["y"], "attrs": {}},
+    {"name": "scale", "op": "Mul", "inputs": ["x", "factor"], "outputs": ["scaled"], "attrs": {}},
+    {"name": "shift", "op": "Add", "inputs": ["x", "bias"], "outputs": ["shifted"], "attrs": {}}
+  ]
+}

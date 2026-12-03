@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "name": "conv_padded",
+  "inputs": [
+    {"name": "x", "dtype": "float32", "shape": [1, 1, 1, 4]}
+  ],
+  "outputs": [
+    {"name": "y"}
+  ],
+  "initializers": [
+    {"name": "W", "dtype": "float32", "shape": [1, 1, 1, 2], "data_file": "W.bin"}
+  ],
+  "nodes": [
+    {
+      "name": "conv",
+      "op": "Conv",
+      "inputs": ["x", "W"],
+      "outputs": ["y"],
+      "attrs": {
+        "strides": [1, 2],
+        "pads": [0, 1, 0, 2],
+        "dilations": [1, 2]
+      }
+    }
+  ]
+}

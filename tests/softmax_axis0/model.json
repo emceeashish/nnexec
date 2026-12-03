@@ -1,0 +1,14 @@
+{
+  "format_version": 1,
+  "name": "softmax_axis0",
+  "inputs": [
+    {"name": "x", "dtype": "float32", "shape": [2, 2]}
+  ],
+  "outputs": [
+    {"name": "y"}
+  ],
+  "initializers": [],
+  "nodes": [
+    {"name": "sm", "op": "Softmax", "inputs": ["x"], "outputs": ["y"], "attrs": {"axis": 0}}
+  ]
+}

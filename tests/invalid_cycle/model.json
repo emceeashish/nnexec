@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "name": "invalid_cycle",
+  "inputs": [
+    {"name": "x", "dtype": "float32", "shape": [1]}
+  ],
+  "outputs": [
+    {"name": "a"}
+  ],
+  "initializers": [],
+  "nodes": [
+    {"name": "cycle_a", "op": "Add", "inputs": ["b", "x"], "outputs": ["a"], "attrs": {}},
+    {"name": "cycle_b", "op": "Mul", "inputs": ["a", "x"], "outputs": ["b"], "attrs": {}}
+  ]
+}

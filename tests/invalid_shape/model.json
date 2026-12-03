@@ -1,0 +1,16 @@
+{
+  "format_version": 1,
+  "name": "invalid_shape",
+  "inputs": [
+    {"name": "x", "dtype": "float32", "shape": [1, 2]}
+  ],
+  "outputs": [
+    {"name": "y"}
+  ],
+  "initializers": [
+    {"name": "W", "dtype": "float32", "shape": [3, 1], "data_file": "W.bin"}
+  ],
+  "nodes": [
+    {"name": "bad_matmul", "op": "MatMul", "inputs": ["x", "W"], "outputs": ["y"], "attrs": {}}
+  ]
+}
