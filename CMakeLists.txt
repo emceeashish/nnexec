@@ -89,3 +89,26 @@ add_test(
             "-DTEST_DIR=${CMAKE_CURRENT_BINARY_DIR}/run_cli_test"
             -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_cli.cmake"
 )
+
+
+add_executable(compare_tensors tests/compare_tensors.cpp)
+
+function(add_model_test name expected_error)
+    add_test(
+        NAME "Model.${name}"
+        COMMAND "${CMAKE_COMMAND}"
+                "-DNNEXEC=$<TARGET_FILE:nnexec>"
+                "-DCOMPARE=$<TARGET_FILE:compare_tensors>"
+                "-DMODEL_DIR=${CMAKE_CURRENT_SOURCE_DIR}/tests/${name}"
+                "-DTEST_DIR=${CMAKE_CURRENT_BINARY_DIR}/fixture_results/${name}"
+                "-DEXPECTED_ERROR=${expected_error}"
+                "-DOUTPUT_NAMES=${ARGN}"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/model_fixture.cmake"
+    )
+endfunction()
+
+add_model_test(branch_broadcast "" shifted y)
+add_model_test(softmax_axis0 "" y)
+add_model_test(conv_padded "" y)
+add_model_test(invalid_cycle "blocked by a cycle")
+add_model_test(invalid_shape "inner dimensions differ")
