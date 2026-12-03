@@ -22,14 +22,28 @@ static string read_string(const json& object, const string& key,
     return object.at(key).get<string>();
 }
 
-static const json& read_array(const json& object, const string& key,
+// static const json& read_array(const json& object, const string& key,
+//                               const string& where) {
+//     if (!object.contains(key) || !object.at(key).is_array()) {
+//         throw Error(ErrorKind::InvalidModel,
+//                     where + ": expected array field " + key);
+//     }
+
+//     return object.at(key);
+// }
+
+
+
+static const json& read_array(const json& object, const char* key,
                               const string& where) {
-    if (!object.contains(key) || !object.at(key).is_array()) {
+    const auto it = object.find(key);
+
+    if (it == object.end() || !it->is_array()) {
         throw Error(ErrorKind::InvalidModel,
                     where + ": expected array field " + key);
     }
 
-    return object.at(key);
+    return *it;
 }
 
 static long long read_integer(const json& value, const string& where) {
