@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "name": "matmul_small",
+  "inputs": [
+    {"name": "x", "dtype": "float32", "shape": [1, 2]}
+  ],
+  "initializers": [
+    {"name": "W", "dtype": "float32", "shape": [2, 1], "data_file": "W.bin"}
+  ],
+  "outputs": [
+    {"name": "y"}
+  ],
+  "nodes": [
+    {
+      "name": "fc",
+      "op": "MatMul",
+      "inputs": ["x", "W"],
+      "outputs": ["y"],
+      "attrs": {}
+    }
+  ]
+}

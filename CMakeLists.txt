@@ -16,6 +16,7 @@ add_library(nnexec_core STATIC
     src/matmul.cpp
     src/softmax.cpp
     src/conv.cpp
+    src/executor.cpp
 )
 
 target_include_directories(nnexec_core PUBLIC src)
@@ -77,4 +78,14 @@ add_test(
             "-DNNEXEC=$<TARGET_FILE:nnexec>"
             "-DTEST_DIR=${CMAKE_CURRENT_BINARY_DIR}/validate_cli_test"
             -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/validate_cli.cmake"
+)
+
+
+add_test(
+    NAME RunCLI
+    COMMAND "${CMAKE_COMMAND}"
+            "-DNNEXEC=$<TARGET_FILE:nnexec>"
+            "-DFIXTURE_DIR=${CMAKE_CURRENT_SOURCE_DIR}/tests/matmul_small"
+            "-DTEST_DIR=${CMAKE_CURRENT_BINARY_DIR}/run_cli_test"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_cli.cmake"
 )
